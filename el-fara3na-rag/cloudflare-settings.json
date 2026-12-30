@@ -1,0 +1,55 @@
+{
+  "annotations": {
+    "workers/triggered_by": "upload"
+  },
+  "bindings": [
+    {
+      "name": "AI",
+      "project": "<catalog>",
+      "type": "ai"
+    },
+    {
+      "name": "CHAT_MODEL",
+      "text": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "type": "plain_text"
+    },
+    {
+      "name": "EMBED_MODEL",
+      "text": "@cf/baai/bge-m3",
+      "type": "plain_text"
+    },
+    {
+      "index_name": "el-fara3na-units",
+      "name": "VECTORIZE",
+      "type": "vectorize"
+    },
+    {
+      "name": "VECTORIZE_INDEX",
+      "text": "el-fara3na-units",
+      "type": "plain_text"
+    }
+  ],
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [],
+  "logpush": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "redact_query_string": false,
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
+  "placement": {},
+  "tags": [],
+  "tail_consumers": [],
+  "usage_model": "standard"
+}
