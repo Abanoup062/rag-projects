@@ -22,7 +22,7 @@ el-fara3na-rag/
 
 ---
 
-## 1. boq-rag — bill of quantities assistant
+## 1. boq-rag: bill of quantities assistant
 
 **Live:** https://boq-rag.emadabanoup0.workers.dev
 
@@ -49,7 +49,7 @@ A question-answering layer over a construction bill of quantities (BOQ). The dat
 
 ---
 
-## 2. el-fara3na-rag — unit catalogue assistant
+## 2. el-fara3na-rag: unit catalogue assistant
 
 **Live:** https://el-fara3na-rag.emadabanoup0.workers.dev
 
@@ -57,10 +57,10 @@ A sales assistant for a real-estate developer's unit catalogue. It answers buyer
 
 ### How it works
 
-- **Bundled Worker module.** `index.js` is assembled from four sections — `catalog.js` (generated from the catalogue source `data/units.json`), `engine.js`, `page.js`, `main.js` — and deployed as one module.
+- **Bundled Worker module.** `index.js` is assembled from four sections (`catalog.js`, generated from the catalogue source `data/units.json`; `engine.js`; `page.js`; `main.js`) and deployed as one module.
 - **Workers AI bindings.** `AI` for inference, `EMBED_MODEL` = `@cf/baai/bge-m3`, `CHAT_MODEL` = `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, `VECTORIZE` = `el-fara3na-units`.
 - **Vectorize index.** Unit records are embedded with `bge-m3` and stored in the `el-fara3na-units` Vectorize index. `GET /search` embeds the buyer's question, runs a top-k vector query with metadata, and maps matches back to catalogue units with similarity scores, prices and deep links.
-- **Grounded pricing engine.** Prices, price per m², availability and payment plans are computed from the catalogue: cash discounts, down-payment tiers, quarterly instalment counts and per-project rate cards. The language layer never writes a price — it explains one the catalogue produced.
+- **Grounded pricing engine.** Prices, price per m², availability and payment plans are computed from the catalogue: cash discounts, down-payment tiers, quarterly instalment counts and per-project rate cards. The language layer never writes a price; it explains one the catalogue produced.
 - **Structured query API.** `/units` filters the catalogue by bedrooms (studios included), price range, project, floor and availability, and returns a normalized record per unit; `/catalogue` returns per-project aggregates (unit counts, available/sold, price and area ranges).
 - **One endpoint per intent.** Detail (`/unit`), filter (`/units`), semantic (`/search`) and conversation (`/ask`) are separate routes, so the UI, a chatbot or a CRM can each call the one it needs.
 
